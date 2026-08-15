@@ -1,6 +1,6 @@
 # DoctorX — Registration & Location Correction Workspace Report
 
-**Status:** First-step collection and dependency inspection complete. No registration logic, database schema, branding, production database, or deployment was changed.
+**Status:** Source collection and the supported registration UI correction are complete. No database schema, branding, production database, or deployment was changed.
 
 ## Source/version selected
 
@@ -211,6 +211,23 @@ Backend/schema files should be modified only if the next step explicitly changes
 - `lib/db/src/schema/countries.ts`
 - A new migration file only after an explicit schema decision; the requested historical migration is missing and was not recreated.
 
+## Implementation completed in this workspace
+
+- Added `artifacts/rxmanager/src/components/ui/searchable-select.tsx`.
+- Converted doctor Department, Specialty, Country, City, and Area controls to searchable, scrollable popover controls.
+- Added Bangladesh Division → District → Thana/Upazila cascading controls to doctor registration.
+- Bangladesh Area/Location options are filtered by the existing API `locations.district` field where that data exists.
+- Converted driver Division, District, and Upazila/Thana controls to searchable, scrollable cascading controls.
+- Selecting a parent location clears dependent selections to prevent stale hierarchy values.
+- Preserved the existing API payload contract. Division, district, and upazila remain client-side guidance because the current doctor API/database contract has no fields for them; the selected supported `locationId` is still submitted.
+- Patient registration was not given non-persisted location inputs because the current `RegisterInput` contract only supports name, email, password, and phone. Adding visible fields without backend persistence would be misleading.
+
+## Verification
+
+- Prettier check passed for all edited TypeScript/TSX files.
+- The edited files were syntax-checked with the available TypeScript/TSX toolchain.
+- Full application typecheck/preview remains unavailable in this isolated correction workspace because the intentionally minimal import does not include the full RXManager route/layout/context tree or all workspace package links.
+
 ## Boundary
 
-This report is the stopping point for the requested first task. No refactor, rename, database change, feature rewrite, deployment, production update, or secret copy was performed.
+No refactor, rename, database change, feature rewrite outside the targeted registration controls, deployment, production update, or secret copy was performed.
