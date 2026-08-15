@@ -1,0 +1,160 @@
+# DoctorX — Targeted Registration & Location Correction Workspace
+
+আমার মূল DoctorX project-এর সম্পূর্ণ codebase Replit-এ import করার দরকার নেই। GitHub-এর backup repository থেকে শুধু এই correction-এর জন্য প্রয়োজনীয় files collect/import করে একটি ছোট working workspace তৈরি করো।
+
+## GitHub source repositories
+
+Code backup:
+https://github.com/qrxservice/Doctorxcodebackup
+
+Database backup:
+https://github.com/qrxservice/Doctorxdatabasebackup
+
+## IMPORTANT
+
+* Full project unnecessarily import করবে না।
+* Existing DoctorX architecture পরিবর্তন করবে না।
+* Existing QRX → DoctorX conversion আবার করবে না।
+* কোনো `.env`, password, API key, database credential বা secret copy করবে না।
+* Production database modify করবে না।
+* এখন কোনো feature rewrite করবে না।
+* প্রথম কাজ শুধু প্রয়োজনীয় files সংগ্রহ করে dependency/import structure verify করা।
+* কোনো file missing হলে অনুমান করে নতুন implementation বানাবে না; report করবে।
+
+## Files to collect
+
+### Frontend registration
+
+Collect these files if they exist:
+
+```text
+artifacts/rxmanager/src/pages/RegisterPage.tsx
+artifacts/rxmanager/src/pages/DoctorRegisterPage.tsx
+artifacts/rxmanager/src/pages/driver/DriverRegisterPage.tsx
+```
+
+### Location data
+
+```text
+artifacts/rxmanager/src/lib/bd-locations.ts
+```
+
+### Location/UI components required by those pages
+
+Inspect the imports of the registration pages and collect only the UI components actually required for:
+
+* searchable dropdown
+* scrollable dropdown
+* Select
+* Popover
+* Command/search
+* ScrollArea
+
+Known existing component:
+
+```text
+artifacts/rxmanager/src/components/ui/scroll-area.tsx
+```
+
+If the registration pages import additional local UI components, collect those exact files too.
+
+### Backend
+
+```text
+artifacts/api-server/src/routes/doctors.ts
+artifacts/api-server/src/routes/departments.ts
+```
+
+If RegisterPage, DoctorRegisterPage or DriverRegisterPage directly depends on another backend route/file, inspect the imports/references and collect only the required related source file.
+
+### Database schema
+
+```text
+lib/db/src/schema/doctors.ts
+lib/db/src/schema/bd-locations.ts
+lib/db/src/schema/departments.ts
+```
+
+### Existing database migration related to Bangladesh locations
+
+```text
+lib/db/drizzle/0002_add_doctor_bd_location.sql
+```
+
+If the backup repository contains the corresponding required migration/schema dependency, collect that specific file too.
+
+### Project/build context
+
+Collect only the minimum files required for Replit to understand the project and run/build the targeted frontend/backend code:
+
+```text
+package.json
+pnpm-lock.yaml
+tsconfig.json
+vite.config.ts
+replit.md
+```
+
+Do NOT copy secrets or environment files.
+
+## Backup/version checking
+
+Before selecting the final source files:
+
+1. Compare the relevant current backup files.
+2. Check whether there are older working versions/backups of:
+
+   * DoctorRegisterPage
+   * doctors.ts
+   * bd-locations.ts
+   * database location schema/migration
+3. Prefer the latest consistent version that contains the existing DoctorX registration/location implementation.
+4. Do not blindly choose an older backup.
+5. If two versions conflict, report the conflict before modifying anything.
+
+## Required target functionality
+
+The eventual correction will be:
+
+* Country → searchable + scrollable dropdown
+* Division → searchable + scrollable dropdown
+* District → searchable + scrollable dropdown, filtered by Division
+* Thana/Upazila → searchable + scrollable dropdown, filtered by District
+* Area → searchable + scrollable dropdown where supported by the existing data/API
+* Department → searchable + scrollable dropdown
+* Speciality → searchable + scrollable dropdown
+* Bangladesh location hierarchy must remain logically connected:
+  Country → Division → District → Thana/Upazila → Area
+
+The same location behavior should eventually be supported wherever applicable in:
+
+* Doctor registration
+* Patient/User registration
+* Ambulance Driver registration
+
+But DO NOT implement these changes yet.
+
+## First task only
+
+After collecting the files, create a clear report containing:
+
+1. Files successfully collected
+2. Files that were missing
+3. Import/dependency relationships
+4. Which registration pages use which location data
+5. Which backend APIs are involved
+6. Which database tables/schemas are involved
+7. Any existing location implementation that should be preserved
+8. Any conflicts between backup versions
+9. Exact files that will need modification for the next step
+
+Then STOP.
+
+Do not refactor.
+Do not rename files.
+Do not change database schema.
+Do not change branding.
+Do not deploy.
+Do not push production changes.
+
+This first step is only to create a minimal, self-contained DoctorX correction workspace from the GitHub backups.
