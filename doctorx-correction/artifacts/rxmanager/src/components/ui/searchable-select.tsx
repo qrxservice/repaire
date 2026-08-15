@@ -42,7 +42,7 @@ export function SearchableSelect({
   options,
   placeholder = "Select an option",
   searchPlaceholder = "Search...",
-  emptyMessage = "No options found.",
+  emptyMessage = "No results found.",
   disabled = false,
   className,
   id,

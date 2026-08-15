@@ -1,0 +1,258 @@
+# DoctorX — Registration & Location Correction
+
+Now use the files collected in the previous step and the dependency report to implement the targeted registration and location corrections.
+
+## IMPORTANT
+
+Only modify the files identified as necessary during the previous file-collection step.
+
+Do NOT refactor the entire project.
+
+Do NOT modify unrelated features.
+
+Preserve the existing DoctorX architecture, authentication, registration APIs, database structure, doctor approval system, ambulance system, and existing business logic.
+
+Do NOT perform any QRX → DoctorX renaming. The project is already DoctorX.
+
+## 1. Country
+
+Convert the Country field on applicable registration forms into a searchable and scrollable dropdown.
+
+Requirements:
+
+* Bangladesh must remain available.
+* Preserve any existing country data.
+* Allow users to type and search.
+* The dropdown list must be scrollable.
+* Reuse the existing country data/API if available.
+
+## 2. Division
+
+Where the Bangladesh location registration flow currently uses City, replace it with Division where appropriate.
+
+Division must be:
+
+* A dropdown
+* Searchable
+* Scrollable
+
+Use the existing Bangladesh division data.
+
+## 3. District
+
+After selecting a Division, the District dropdown must dynamically show only districts belonging to that Division.
+
+Example:
+
+Bangladesh
+→ Dhaka Division
+→ Dhaka District
+
+Requirements:
+
+* Searchable
+* Scrollable
+* Dependent on Division
+
+## 4. Thana / Upazila
+
+After selecting a District, the Thana/Upazila dropdown must dynamically show only the relevant Thana/Upazila values.
+
+Hierarchy:
+
+Country
+→ Division
+→ District
+→ Thana/Upazila
+
+Requirements:
+
+* Searchable
+* Scrollable
+* Dependent on District
+
+## 5. Area
+
+If the existing `bd-locations.ts` or existing API/data structure contains Area-level data, implement Area as a searchable and scrollable dropdown.
+
+Area should be filtered according to the selected Thana/Upazila.
+
+If the existing data does NOT contain Area-level information, do not invent or manually create arbitrary Area data. Keep the existing behavior and report the limitation.
+
+## 6. Department
+
+Convert the Department field into a searchable and scrollable dropdown.
+
+Use the existing Department API/database/data source.
+
+Do not create duplicate Department data.
+
+## 7. Speciality
+
+Convert the Speciality field into a searchable and scrollable dropdown.
+
+Use the existing speciality data/API/database structure.
+
+If an existing Department → Speciality relationship exists, preserve it and filter Specialities according to the selected Department.
+
+## 8. Registration Pages
+
+Apply the appropriate changes to the existing registration pages for:
+
+* Patient/User registration
+* Doctor registration
+* Ambulance Driver registration
+
+Preserve the existing backend payload field names and API contracts.
+
+If frontend field names must change, ensure the submitted payload remains compatible with the existing backend.
+
+## 9. Database and API Preservation
+
+Do NOT unnecessarily modify the database.
+
+Do NOT rename existing database columns.
+
+Do NOT change existing API response structures unless absolutely required for this correction.
+
+Do NOT create duplicate location tables or duplicate location datasets.
+
+Reuse the existing location schema, APIs, and data wherever possible.
+
+Do not break:
+
+* Doctor registration
+* Doctor approval
+* Patient/User registration
+* Ambulance Driver registration
+* Authentication
+* Existing location-related API functionality
+
+## 10. Dropdown UX
+
+Use a consistent searchable dropdown UX throughout the registration forms.
+
+Each dropdown should:
+
+* Open when clicked
+* Contain a search input
+* Filter results while typing
+* Have a scrollable result list
+* Clearly show the selected value
+* Display "No results found" when appropriate
+* Work properly on desktop and mobile
+
+Reuse the project's existing UI components.
+
+Do not install a new UI library unless the existing project genuinely has no suitable component.
+
+## 11. Location Dependency
+
+Maintain this hierarchy:
+
+Country
+↓
+Division
+↓
+District
+↓
+Thana / Upazila
+↓
+Area
+
+When a parent selection changes, reset all dependent child selections.
+
+For example:
+
+Changing Division must reset:
+
+* District
+* Thana/Upazila
+* Area
+
+Changing District must reset:
+
+* Thana/Upazila
+* Area
+
+Changing Thana/Upazila must reset:
+
+* Area
+
+## 12. Do Not Modify Unrelated Features
+
+Do not modify:
+
+* Login
+* Password/authentication
+* Appointments
+* Prescriptions
+* Payments
+* Ambulance dispatch logic
+* Doctor approval logic
+* Admin permissions
+* Existing production configuration
+* Unrelated database migrations
+* Unrelated API routes
+* Unrelated UI pages
+
+## 13. Testing
+
+After implementation:
+
+1. Run TypeScript checks.
+2. Run the frontend build.
+3. Run the backend build/type check if applicable.
+4. Verify all registration forms compile.
+5. Verify registration payloads.
+6. Verify Division → District filtering.
+7. Verify District → Thana/Upazila filtering.
+8. Verify Thana/Upazila → Area filtering where data exists.
+9. Verify dropdown search.
+10. Verify dropdown scrolling.
+11. Verify parent-change reset behavior.
+12. Verify desktop and mobile usability.
+13. Verify that existing registration flows still work.
+
+## 14. Before Commit
+
+Do NOT deploy to production.
+
+Do NOT modify the production database.
+
+Do NOT push directly to the production repository without approval.
+
+Before committing, provide a report in this exact structure:
+
+```text
+Modified files:
+...
+
+New files:
+...
+
+Removed files:
+...
+
+Database changes:
+...
+
+API changes:
+...
+
+Registration pages affected:
+...
+
+Location hierarchy implemented:
+...
+
+Tests/build:
+...
+
+Potential risks:
+...
+```
+
+After providing the report, STOP and wait for my approval.
+
+Do not deploy to Hostinger yet.
