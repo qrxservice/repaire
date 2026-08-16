@@ -1,0 +1,67 @@
+Now use the collected editable files from the previous step and implement ONLY the registration/location corrections.
+
+Requirements:
+
+1. Country field
+
+* Keep Bangladesh as the current/default country.
+* Make Country a searchable dropdown.
+* The dropdown must have proper scrolling.
+
+2. Division field
+
+* Replace the existing City field with Division where applicable.
+* Use the existing Bangladesh division data already present in the project.
+* Make Division a searchable, scrollable dropdown.
+
+3. District field
+
+* Add a District dropdown below Division.
+* District options must dynamically depend on the selected Division.
+* Only show districts belonging to the selected Division.
+* Make it searchable and scrollable.
+
+4. Thana/Upazila field
+
+* Add a Thana/Upazila dropdown below District.
+* Options must dynamically depend on the selected District.
+* Only show thanas/upazilas belonging to the selected District.
+* Make it searchable and scrollable.
+
+5. Area field
+
+* Add an Area field/dropdown where the existing location data supports it.
+* Keep it dependent on the selected location hierarchy.
+* Make it searchable and scrollable if the available data supports dropdown selection.
+
+6. Department and Speciality
+
+* Make Department a searchable and scrollable dropdown.
+* Make Speciality a searchable and scrollable dropdown.
+* Preserve the existing Department → Speciality relationship and existing database/API structure.
+
+7. Apply the same location/dropdown behavior to the relevant registration pages only:
+
+* Doctor registration
+* Patient/User registration
+* Ambulance Driver registration
+  Do not unnecessarily modify unrelated pages.
+
+IMPORTANT:
+
+* Use the existing project architecture and existing Bangladesh location data.
+* Do not replace working APIs or database structures unnecessarily.
+* Do not recreate the whole application.
+* Do not modify unrelated features.
+* Do not remove existing validation or registration functionality.
+* Reuse existing components/utilities where possible.
+* Keep the current DoctorX project branding/name.
+* Do not change the database schema unless absolutely required for these corrections.
+
+After implementation:
+
+* Run the relevant TypeScript/build checks.
+* Fix only errors caused by these changes.
+* Show me exactly which files were modified.
+* Do NOT push to GitHub yet.
+* Do NOT deploy yet.

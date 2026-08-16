@@ -109,6 +109,19 @@ export default function DoctorRegisterPage() {
     form.countryId ? { countryId: Number(form.countryId) } : {},
   );
 
+  useEffect(() => {
+    if (form.countryId || !Array.isArray(countries)) return;
+    const bangladesh = countries.find(
+      (country) => country.name.trim().toLowerCase() === "bangladesh",
+    );
+    if (bangladesh) {
+      setForm((current) => ({
+        ...current,
+        countryId: String(bangladesh.id),
+      }));
+    }
+  }, [countries, form.countryId]);
+
   const selectedCountry = (Array.isArray(countries) ? countries : []).find(
     (country) => String(country.id) === form.countryId,
   );
